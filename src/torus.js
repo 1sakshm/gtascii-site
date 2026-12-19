@@ -42,7 +42,7 @@ export function startTorus(pre, opts) {
     const cy = Math.cos(yaw + spin * 0.6), sy = Math.sin(yaw + spin * 0.6), cp = Math.cos(pitch + Math.sin(spin * 0.5) * 0.3), sp = Math.sin(pitch + Math.sin(spin * 0.5) * 0.3);
     const rot = (v) => { const x = v[0] * cy + v[2] * sy, z = -v[0] * sy + v[2] * cy; return [x, v[1] * cp - z * sp, v[1] * sp + z * cp]; };
     const camZ = 3.6, f = 1.6, aspect = 1.65; // cell height / width of this font (the game uses 2.0 for terminals)
-    const proj = (p) => { const z = p[2] + camZ; return [SW / 2 + (p[0] * f / z) * (SW / 2) * 1.05, SH / 2 - (p[1] * f / z) * (SW / 2) * 1.05 / aspect, z]; };
+    const proj = (p) => { const z = p[2] + camZ; return [SW / 2 + (p[0] * f / z) * (SW / 2) * 0.92, SH / 2 - (p[1] * f / z) * (SW / 2) * 0.92 / aspect, z]; };
     const RP = mesh.P.map(rot), RN = mesh.N.map(rot), S = RP.map(proj);
     for (const [a, b, c] of mesh.T) {
       const A = S[a], B = S[b], C = S[c];
