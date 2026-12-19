@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtascii: a 3D engine and multiplayer city that runs in your terminal</title>
+<meta name="description" content="gtascii is a software 3D engine and authoritative multiplayer simulation, written from scratch in C++17, that draws a living 1980s coastal city into any terminal as coloured text. Clips, measurements, and notes on how it works.">
+<meta property="og:title" content="gtascii: a 3D city drawn in text">
+<meta property="og:description" content="A software 3D engine and multiplayer simulation that runs in your terminal. C++17, no dependencies.">
+<meta property="og:image" content="/media/og.webp">
+<meta name="theme-color" content="#0b0618">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Righteous&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="bar" id="top">
+  <a class="logo" href="#/" aria-label="gtascii home"><span class="lg-a">gt</span><span class="lg-b">ascii</span></a>
+  <nav aria-label="Sections">
+    <a href="#/#watch">Watch</a>
+    <a href="#/#how">How it works</a>
+    <a href="#/#numbers">Numbers</a>
+    <a href="#/notes">Notes</a>
+    <a href="#/#play">Play</a>
+  </nav>
+  <a class="gh" href="https://github.com/1sakshm/gtascii" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+
+<main id="home">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="kicker"><span class="blink">●</span> C++17 · no dependencies · Windows, Linux, macOS</p>
+        <h1><span class="neon">gtascii</span></h1>
+        <p class="tag">A <b>3D engine</b> and <b>multiplayer simulation</b> that draws a living coastal city into your terminal, as text.</p>
+        <p class="sub">Every building, car and palm tree is real 3D geometry, rasterised in software and drawn as coloured characters. An authoritative 30 Hz server runs the traffic, people and police. Nothing on this site is a mock-up: every clip is the game's own output.</p>
+        <div class="cta">
+          <button class="npx" id="npx" title="Copy to clipboard"><span class="pr">$</span> npx gtascii <span class="cp">copy</span></button>
+          <a class="btn" href="#/#watch">Watch it run ↓</a>
+          <a class="btn ghost" href="#/notes/technical-note">Read the technical note</a>
+        </div>
+      </div>
+      <figure class="monitor">
+        <div class="bezel">
+          <video id="heroVideo" muted loop playsinline autoplay preload="auto" aria-label="gtascii at night, driving through the city"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div>
+        <figcaption><span class="rec">● REC</span> <span id="heroCap">real terminal output · 160×45 characters</span></figcaption>
+      </figure>
+    </div>
+    <div class="ticker" aria-label="Key facts">
+      <div class="tk-track" id="ticker"></div>
+    </div>
+  </section>
+
+  <!-- WHAT -->
+  <section class="sec" id="what">
+    <div class="wrap">
+      <p class="eyebrow">01 · What it is</p>
+      <h2>Three systems, written from scratch.</h2>
+      <div class="pillars">
+        <article class="pillar p1">
+          <div class="pi-ico" aria-hidden="true">▲</div>
+          <h3>A software 3D engine</h3>
+          <p>No GPU, no graphics library. Triangles are transformed, clipped, rasterised into a sub-sampled buffer, lit, and turned into characters and 24-bit colours, cell by cell.</p>
+          <ul><li>perspective-correct rasteriser</li><li>deferred lighting, fog, sky and clouds</li><li>only changed cells are redrawn</li></ul>
+        </article>
+        <article class="pillar p2">
+          <div class="pi-ico" aria-hidden="true">◆</div>
+          <h3>A living city</h3>
+          <p>An entity-component-system simulation streams a generated coastal city around each player and fills it with traffic, pedestrians, police and missions, 30 times a second.</p>
+          <ul><li>chunked world generation</li><li>vehicle and character physics</li><li>AI navigation and police</li></ul>
+        </article>
+        <article class="pillar p3">
+          <div class="pi-ico" aria-hidden="true">●</div>
+          <h3>Multiplayer that holds up</h3>
+          <p>One authoritative server, rooms with 4-letter codes, LAN discovery and an online relay. Clients predict their own movement and reconcile with the server.</p>
+          <ul><li>TCP + UDP protocol</li><li>client prediction and replay</li><li>~195 kbit/s per player</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="sec dark" id="watch">
+    <div class="wrap">
+      <p class="eyebrow">02 · Watch</p>
+      <h2>Straight from the terminal.</h2>
+      <p class="lead">These clips are the game's own terminal output, replayed character by character. Nothing was filmed off a screen. <a href="#/notes/how-the-clips-were-made">How they were made →</a></p>
+      <div class="clips" id="clips"></div>
+      <h3 class="sub-h">Stills</h3>
+      <div class="stills" id="stills"></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <p class="eyebrow">03 · How a frame is made</p>
+      <h2>From triangles to characters in five steps.</h2>
+      <div class="pipeline" id="pipeline">
+        <button class="ps on" data-i="0"><i>1</i><b>Transform</b><small>model → world → clip</small></button>
+        <button class="ps" data-i="1"><i>2</i><b>Cull & clip</b><small>frustum, back faces</small></button>
+        <button class="ps" data-i="2"><i>3</i><b>Rasterise</b><small>2×2 samples per cell</small></button>
+        <button class="ps" data-i="3"><i>4</i><b>Shade</b><small>light → glyph + colour</small></button>
+        <button class="ps" data-i="4"><i>5</i><b>Present</b><small>changed cells only</small></button>
+      </div>
+      <div class="stage">
+        <div class="stage-text" id="stageText"></div>
+        <div class="stage-vis" id="stageVis"></div>
+      </div>
+
+      <div class="live">
+        <div class="live-copy">
+          <h3>Try the idea here</h3>
+          <p>This is a tiny version of the same pipeline, running in your browser: a torus is rasterised at 2×2 samples per cell, lit, and each cell's brightness picks a character from the game's ramp <code> .:-=+*#%@</code>. Drag to turn it.</p>
+          <div class="ramp" id="ramp" aria-label="Character ramp from dark to bright"></div>
+          <label class="sw"><input type="checkbox" id="colorToggle" checked> 24-bit colour</label>
+          <label class="sw"><input type="checkbox" id="sampleToggle" checked> 2×2 sub-samples</label>
+        </div>
+        <pre class="torus" id="torus" aria-label="Live ASCII-rendered torus"></pre>
+      </div>
+
+      <div class="net">
+        <div class="net-copy">
+          <p class="eyebrow">Netcode</p>
+          <h3>The server decides. The client guesses ahead.</h3>
+          <p>Inputs go up 60 times a second, each packet repeating the last four so a lost one costs nothing. Snapshots come down 20 times a second, carrying the 60 nearest entities. The client moves its own player instantly with the server's own code, and when a snapshot confirms input <i>N</i> it rewinds to the server's state and replays the rest. Other players are drawn 100 ms in the past, interpolated between snapshots.</p>
+        </div>
+        <svg id="netSvg" viewBox="0 0 640 300" role="img" aria-label="Timeline: client inputs going up to the server at 60 per second, snapshots coming down at 20 per second"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="sec dark" id="numbers">
+    <div class="wrap">
+      <p class="eyebrow">04 · Measured</p>
+      <h2>What a frame costs.</h2>
+      <p class="lead">Measured with <code>gtascii-bench</code> on a Ryzen 7 5800HS, one core for rendering. <a href="#/notes/technical-note">Full method and tables →</a></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <figure class="chart"><figcaption>Frame time against triangles <small>(median of 90 frames)</small></figcaption><svg id="chartFrame" role="img" aria-label="Frame time grows linearly with triangle count"></svg><div class="legend" id="legendFrame"></div></figure>
+        <figure class="chart"><figcaption>Bandwidth per player <small>(real server, real encoder)</small></figcaption><svg id="chartNet" role="img" aria-label="Per-player bandwidth stays flat as players are added; server upload grows linearly"></svg><div class="legend" id="legendNet"></div></figure>
+      </div>
+      <div class="facts3">
+        <div><b>Linear in triangles</b><span>about 0.06 ms per 1,000 triangles, so roughly 150,000 fit in a 60 fps frame at 160×48.</span></div>
+        <div><b>Shading costs per cell, not per triangle</b><span>1.4 ms at 120×36, 3.0 ms at 160×48, 5.0 ms at 240×67, whatever the scene.</span></div>
+        <div><b>Flat per-player bandwidth</b><span>Snapshots stop at the 60 nearest entities, so each player gets about 24 KB/s however many join.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <p class="eyebrow">05 · Notes</p>
+      <h2>Write-ups and research.</h2>
+      <p class="lead">Technical notes, experiments and essays about the engine. <a href="#/notes">All notes →</a></p>
+      <div class="note-list" id="noteList"></div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="sec play" id="play">
+    <div class="wrap play-in">
+      <div>
+        <p class="eyebrow">06 · Play</p>
+        <h2>Open a terminal.</h2>
+        <p class="lead">Maximise the window or shrink the font: every character is a pixel.</p>
+        <div class="cmds">
+          <button class="npx big" data-copy="npx gtascii"><span class="pr">$</span> npx gtascii <span class="cp">copy</span></button>
+          <button class="npx big alt" data-copy="npm install -g gtascii"><span class="pr">$</span> npm install -g gtascii <span class="cp">copy</span></button>
+        </div>
+        <p class="mute small">Prebuilt for Windows x64, Linux x64 and arm64, macOS Intel and Apple Silicon. Fast terminals (Ghostty, kitty, WezTerm, Alacritty, iTerm2) keep up best.</p>
+      </div>
+      <div class="keys" aria-label="Controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>move</span></div>
+        <div><kbd>Shift</kbd><span>run</span></div>
+        <div><kbd>Space</kbd><span>jump</span></div>
+        <div><kbd>F</kbd><span>get in a car</span></div>
+        <div><kbd>P</kbd><span>phone: jobs, races, radio</span></div>
+        <div><kbd>M</kbd><span>map</span></div>
+        <div><kbd>F9</kbd><span>record a clip</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="notesView" hidden></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo small"><span class="lg-a">gt</span><span class="lg-b">ascii</span></span>
+    <span class="mute">Made by Saksham Sharma · MIT licence · <a href="https://github.com/1sakshm/gtascii" target="_blank" rel="noopener">source</a> · <a href="https://www.npmjs.com/package/gtascii" target="_blank" rel="noopener">npm</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button class="lb-x" id="lbClose" aria-label="Close">✕</button>
+  <div class="lb-body" id="lbBody"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

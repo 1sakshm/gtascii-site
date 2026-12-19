@@ -1,0 +1,41 @@
+{
+  "hero": "sunset-run",
+  "clips": [
+    {
+      "id": "sunset-run",
+      "title": "Golden hour",
+      "video": "/media/sunset-run.mp4",
+      "poster": "/media/sunset-run-poster.webp",
+      "caption": "Around 19:10: running through Sunset Flats and Downtown as the sky turns pink.",
+      "specs": "160×45 cells · autopilot · --hour 18.9"
+    },
+    {
+      "id": "night-downtown",
+      "title": "Downtown at night",
+      "video": "/media/night-downtown.mp4",
+      "poster": "/media/night-downtown-poster.webp",
+      "caption": "Around 22:00: lit windows and street lights. Point lights are the nearest 16 to the camera, lit per sample.",
+      "specs": "160×45 cells · autopilot · --hour 21.7"
+    },
+    {
+      "id": "noon-crosswalk",
+      "title": "Noon traffic",
+      "video": "/media/noon-crosswalk.mp4",
+      "poster": "/media/noon-crosswalk-poster.webp",
+      "caption": "Midday in Downtown: the fountain plaza, crosswalks and pedestrians the server spawns around the player.",
+      "specs": "160×45 cells · autopilot · --hour 12.5"
+    }
+  ],
+  "photos": [
+    { "src": "/media/still-sunset-24.webp", "caption": "Sunset over Downtown, 19:22" },
+    { "src": "/media/still-noon-36.webp", "caption": "Crosswalk at Sunshine Motors, 13:14" },
+    { "src": "/media/still-night-8.webp", "caption": "A taxi waiting at night: \"Press F to carjack\"" },
+    { "src": "/media/still-noon-8.webp", "caption": "Sunset Flats at noon" },
+    { "src": "/media/still-sunset-36.webp", "caption": "Sunshine Motors at dusk" },
+    { "src": "/media/still-night-16.webp", "caption": "Street lights and the minimap, 22:06" },
+    { "src": "/media/still-noon-20.webp", "caption": "Zebra crossings, 12:54" },
+    { "src": "/media/still-sunset-32.webp", "caption": "Back at the Ocean Breeze safehouse" },
+    { "src": "/media/still-noon-28.webp", "caption": "The fountain plaza" },
+    { "src": "/media/still-night-28.webp", "caption": "Downtown, 22:15" }
+  ]
+}

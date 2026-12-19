@@ -1,0 +1,29 @@
+{
+  "render": [
+    {"cols": 120, "rows": 36, "triangles": 1740, "rasterized": 822, "drawMs": 0.512, "resolveMs": 1.343, "encodeMs": 0.223, "frameMs": 2.078, "bytesPerFrame": 41656},
+    {"cols": 120, "rows": 36, "triangles": 8076, "rasterized": 3779, "drawMs": 1.064, "resolveMs": 1.346, "encodeMs": 0.231, "frameMs": 2.641, "bytesPerFrame": 43058},
+    {"cols": 120, "rows": 36, "triangles": 34572, "rasterized": 16199, "drawMs": 2.936, "resolveMs": 1.355, "encodeMs": 0.237, "frameMs": 4.528, "bytesPerFrame": 43644},
+    {"cols": 120, "rows": 36, "triangles": 142860, "rasterized": 66969, "drawMs": 9.633, "resolveMs": 1.369, "encodeMs": 0.237, "frameMs": 11.239, "bytesPerFrame": 43454},
+    {"cols": 120, "rows": 36, "triangles": 580620, "rasterized": 272567, "drawMs": 34.252, "resolveMs": 1.374, "encodeMs": 0.230, "frameMs": 35.856, "bytesPerFrame": 43559},
+    {"cols": 120, "rows": 36, "triangles": 1726572, "rasterized": 810771, "drawMs": 100.365, "resolveMs": 1.391, "encodeMs": 0.235, "frameMs": 101.991, "bytesPerFrame": 43540},
+    {"cols": 160, "rows": 48, "triangles": 1740, "rasterized": 822, "drawMs": 1.054, "resolveMs": 3.057, "encodeMs": 0.521, "frameMs": 4.632, "bytesPerFrame": 72399},
+    {"cols": 160, "rows": 48, "triangles": 8076, "rasterized": 3779, "drawMs": 1.500, "resolveMs": 2.599, "encodeMs": 0.422, "frameMs": 4.521, "bytesPerFrame": 74836},
+    {"cols": 160, "rows": 48, "triangles": 34572, "rasterized": 16199, "drawMs": 4.336, "resolveMs": 2.943, "encodeMs": 0.561, "frameMs": 7.840, "bytesPerFrame": 75085},
+    {"cols": 160, "rows": 48, "triangles": 142860, "rasterized": 66969, "drawMs": 11.192, "resolveMs": 2.561, "encodeMs": 0.421, "frameMs": 14.174, "bytesPerFrame": 75562},
+    {"cols": 160, "rows": 48, "triangles": 580620, "rasterized": 272567, "drawMs": 45.998, "resolveMs": 2.998, "encodeMs": 0.539, "frameMs": 49.535, "bytesPerFrame": 75313},
+    {"cols": 160, "rows": 48, "triangles": 1726572, "rasterized": 810771, "drawMs": 129.319, "resolveMs": 3.185, "encodeMs": 0.556, "frameMs": 133.060, "bytesPerFrame": 75333},
+    {"cols": 240, "rows": 67, "triangles": 1740, "rasterized": 822, "drawMs": 1.399, "resolveMs": 5.394, "encodeMs": 0.806, "frameMs": 7.599, "bytesPerFrame": 140046},
+    {"cols": 240, "rows": 67, "triangles": 8076, "rasterized": 3779, "drawMs": 2.156, "resolveMs": 5.178, "encodeMs": 0.803, "frameMs": 8.137, "bytesPerFrame": 145275},
+    {"cols": 240, "rows": 67, "triangles": 34572, "rasterized": 16199, "drawMs": 4.450, "resolveMs": 5.096, "encodeMs": 0.805, "frameMs": 10.350, "bytesPerFrame": 146534},
+    {"cols": 240, "rows": 67, "triangles": 142860, "rasterized": 66969, "drawMs": 11.727, "resolveMs": 4.956, "encodeMs": 0.809, "frameMs": 17.491, "bytesPerFrame": 146299},
+    {"cols": 240, "rows": 67, "triangles": 580620, "rasterized": 272567, "drawMs": 41.088, "resolveMs": 5.301, "encodeMs": 0.829, "frameMs": 47.218, "bytesPerFrame": 146932},
+    {"cols": 240, "rows": 67, "triangles": 1726572, "rasterized": 810771, "drawMs": 103.928, "resolveMs": 4.978, "encodeMs": 0.810, "frameMs": 109.716, "bytesPerFrame": 146800}
+  ],
+  "net": [
+    {"players": 1, "avgSnapshotBytes": 1190.6, "maxSnapshotBytes": 1199, "entitiesPerSnapshot": 59.5, "downBytesPerSec": 24373, "downKbps": 195.0, "inputPacketBytes": 56.9, "upBytesPerSec": 5096, "upKbps": 40.8, "serverUpKbpsTotal": 195.0},
+    {"players": 2, "avgSnapshotBytes": 1192.7, "maxSnapshotBytes": 1200, "entitiesPerSnapshot": 59.9, "downBytesPerSec": 24414, "downKbps": 195.3, "inputPacketBytes": 56.9, "upBytesPerSec": 5096, "upKbps": 40.8, "serverUpKbpsTotal": 390.6},
+    {"players": 4, "avgSnapshotBytes": 1194.0, "maxSnapshotBytes": 1199, "entitiesPerSnapshot": 60.0, "downBytesPerSec": 24440, "downKbps": 195.5, "inputPacketBytes": 56.9, "upBytesPerSec": 5096, "upKbps": 40.8, "serverUpKbpsTotal": 782.1},
+    {"players": 8, "avgSnapshotBytes": 1188.7, "maxSnapshotBytes": 1199, "entitiesPerSnapshot": 60.0, "downBytesPerSec": 24335, "downKbps": 194.7, "inputPacketBytes": 56.9, "upBytesPerSec": 5096, "upKbps": 40.8, "serverUpKbpsTotal": 1557.4},
+    {"players": 16, "avgSnapshotBytes": 1184.5, "maxSnapshotBytes": 1193, "entitiesPerSnapshot": 60.0, "downBytesPerSec": 24251, "downKbps": 194.0, "inputPacketBytes": 56.9, "upBytesPerSec": 5096, "upKbps": 40.8, "serverUpKbpsTotal": 3104.1}
+  ]
+}
